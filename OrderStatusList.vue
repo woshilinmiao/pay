@@ -1,0 +1,19 @@
+import axios from 'axios';
+
+const http = axios.create({
+  baseURL: '/api',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+http.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    console.error('[HTTP Error]', err.response?.data || err.message);
+    return Promise.reject(err);
+  },
+);
+
+export default http;
